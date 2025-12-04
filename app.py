@@ -3,7 +3,7 @@ import os
 import json
 import threading
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for
-from gmail_auth import get_gmail_service
+from gmail_auth import get_gmail_service, create_flow, get_gmail_service_from_credentials
 from email_analyzer import EmailAnalyzer
 import glob
 
@@ -64,16 +64,60 @@ def select_account():
 
 @app.route('/auth')
 def auth():
-    """Authenticate new account."""
+    """Start OAuth authentication flow."""
     try:
-        service, email = get_gmail_service(force_new=True)
+        # Create OAuth flow with redirect to oauth2callback
+        flow = create_flow(redirect_uri=url_for('oauth2callback', _external=True))
+
+        # Generate authorization URL
+        authorization_url, state = flow.authorization_url(
+            access_type='offline',
+            include_granted_scopes='true',
+            prompt='consent'
+        )
+
+        # Store state in session for validation
+        session['state'] = state
+
+        # Redirect user to Google's OAuth page
+        return redirect(authorization_url)
+    except Exception as e:
+        return render_template('error.html', error=str(e))
+
+
+@app.route('/oauth2callback')
+def oauth2callback():
+    """Handle OAuth callback from Google."""
+    try:
+        # Verify state to prevent CSRF
+        state = session.get('state')
+        if not state:
+            return render_template('error.html', error='Invalid session state')
+
+        # Create flow with same redirect URI
+        flow = create_flow(redirect_uri=url_for('oauth2callback', _external=True))
+        flow.state = state
+
+        # Exchange authorization code for credentials
+        authorization_response = request.url
+        flow.fetch_token(authorization_response=authorization_response)
+
+        # Get credentials
+        creds = flow.credentials
+
+        # Create temporary token file to get email
+        temp_token = 'token_temp.pickle'
+        service, email = get_gmail_service_from_credentials(creds, temp_token)
 
         # Save token with email-specific filename
         safe_email = email.replace('@', '_at_').replace('.', '_')
         token_file = f"token_{safe_email}.pickle"
 
-        if os.path.exists('token.pickle'):
-            os.rename('token.pickle', token_file)
+        # Rename temp file to proper name
+        if os.path.exists(temp_token):
+            if os.path.exists(token_file):
+                os.remove(token_file)
+            os.rename(temp_token, token_file)
 
         session['email'] = email
         session['token_file'] = token_file
