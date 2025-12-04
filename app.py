@@ -8,7 +8,7 @@ from email_analyzer import EmailAnalyzer
 import glob
 
 app = Flask(__name__)
-app.secret_key = os.urandom(24)
+app.secret_key = os.environ.get('SECRET_KEY') or os.urandom(24)
 app.config['SESSION_TYPE'] = 'filesystem'
 
 # Global progress tracker
@@ -411,4 +411,6 @@ def logout():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5001)
+    port = int(os.environ.get('PORT', 5001))
+    debug = os.environ.get('DEBUG', 'False').lower() == 'true'
+    app.run(host='0.0.0.0', port=port, debug=debug)
