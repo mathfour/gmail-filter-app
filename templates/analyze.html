@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Analyze Emails - Bon's Gmail Analyzer App{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Analyze Your Emails</h2>
+    <p>Connected to: <strong>{{ email }}</strong></p>
+</div>
+
+<div class="card">
+    <h3>Start Analysis</h3>
+    <div class="analysis-form">
+        <label for="emailCount">How many emails would you like to analyze?</label>
+        <div class="input-group">
+            <input type="text" id="emailCount" placeholder="500" pattern="[0-9]+|all">
+            <span class="input-help">or</span>
+            <button class="btn btn-secondary" onclick="setAnalyzeAll()">Analyze All</button>
+        </div>
+        <p class="help-text">Recommended: 500-1000 for initial analysis. Type 'all' or click "Analyze All" to analyze ALL emails (may take a long time).</p>
+        <button class="btn btn-primary btn-large" onclick="runAnalysis()">Start Analysis</button>
+    </div>
+</div>
+
+<div id="loading" class="loading" style="display: none;">
+    <div class="spinner"></div>
+    <p>Analyzing your emails... This may take a while.</p>
+</div>
+
+<div id="results" class="results" style="display: none;">
+    <div class="card">
+        <h3>Analysis Results</h3>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalCount">0</div>
+                <div class="stat-label">Total Emails Analyzed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalSize">0 MB</div>
+                <div class="stat-label">Total Size</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="oldEmailsCount">0</div>
+                <div class="stat-label">Old Emails (>1 year)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="largeEmailsCount">0</div>
+                <div class="stat-label">Large Emails</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h4>Age Distribution</h4>
+            <div id="ageDistribution"></div>
+        </div>
+
+        <div class="section">
+            <h4>Top 10 Senders by Email Count</h4>
+            <p class="help-text">Click "Exclude" to hide emails from this sender in future analyses</p>
+            <div id="topSenders"></div>
+        </div>
+
+        <div class="section">
+            <h4>Excluded Senders</h4>
+            <p class="help-text">These senders will not appear in future analyses</p>
+            <div id="excludedSenders"></div>
+        </div>
+
+        <div class="section">
+            <h4>Large Emails (>5MB)</h4>
+            <div id="largeEmails"></div>
+        </div>
+
+        <div class="section">
+            <h4>Old Emails (>1 year)</h4>
+            <div id="oldEmails"></div>
+        </div>
+
+        <div class="section">
+            <h4>Newsletters Detected</h4>
+            <div id="newsletters"></div>
+        </div>
+
+        <div class="card info-card">
+            <h4>Next Steps</h4>
+            <ul>
+                <li>Review the senders with high email counts</li>
+                <li>Consider unsubscribing from unwanted newsletters</li>
+                <li>Delete old emails you no longer need</li>
+                <li>Archive or download large emails before deleting</li>
+            </ul>
+            <p><strong>Note:</strong> This tool provides analysis only. Use Gmail's web interface to delete emails safely.</p>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" onclick="location.reload()">Run Another Analysis</button>
+            <a href="/" class="btn btn-secondary">Switch Account</a>
+        </div>
+    </div>
+</div>
+
+<div id="error" class="error" style="display: none;">
+    <div class="card error-card">
+        <h3>Error</h3>
+        <p id="errorMessage"></p>
+        <button class="btn btn-primary" onclick="location.reload()">Try Again</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+<script>
+function setAnalyzeAll() {
+    document.getElementById('emailCount').value = 'all';
+}
+</script>
+{% endblock %}

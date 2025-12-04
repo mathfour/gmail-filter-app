@@ -41,3 +41,12 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Flask
+flask_session/
+instance/
+*.pyc
+__pycache__/
+
+# User preferences
+excluded_senders.json

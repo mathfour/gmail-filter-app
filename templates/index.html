@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Select Account - Bon's Gmail Analyzer App{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Welcome to Bon's Gmail Analyzer App</h2>
+    <p>Analyze your Gmail to find emails you might want to delete</p>
+</div>
+
+<div class="card">
+    <h3>Select or Add Account</h3>
+
+    {% if accounts %}
+    <div class="account-list">
+        <h4>Existing Accounts</h4>
+        {% for account in accounts %}
+        <div class="account-item" onclick="selectAccount('{{ account.email }}', '{{ account.token_file }}')">
+            <div class="account-email">{{ account.email }}</div>
+            <button class="btn btn-primary">Select</button>
+        </div>
+        {% endfor %}
+    </div>
+    <hr>
+    {% endif %}
+
+    <div class="new-account">
+        <h4>Add New Account</h4>
+        <p>Authenticate with a new Gmail account</p>
+        <button class="btn btn-success" onclick="addNewAccount()">Add New Account</button>
+    </div>
+</div>
+
+<div class="info-card">
+    <h4>Features</h4>
+    <ul>
+        <li>Analyze emails by sender, size, and age</li>
+        <li>Identify old emails (>1 year)</li>
+        <li>Find large emails taking up space</li>
+        <li>Detect newsletters and promotional emails</li>
+        <li>Multi-account support</li>
+        <li>Safe and secure - all processing happens locally</li>
+    </ul>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function selectAccount(email, tokenFile) {
+    fetch('/select_account', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            type: 'existing',
+            email: email,
+            token_file: tokenFile
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            window.location.href = data.redirect;
+        }
+    });
+}
+
+function addNewAccount() {
+    window.location.href = '/auth';
+}
+</script>
+{% endblock %}

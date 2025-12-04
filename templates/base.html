@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bon's Gmail Analyzer App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Bon's Gmail Analyzer App</h1>
+            {% if session.get('email') %}
+            <div class="nav-right">
+                <span class="user-email">{{ session.get('email') }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Start Over</a>
+            </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Bon's Gmail Analyzer App | <a href="https://github.com/mathfour/gmail-filter-app" target="_blank">GitHub</a></p>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

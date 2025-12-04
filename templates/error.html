@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Error - Bon's Gmail Analyzer App{% endblock %}
+
+{% block content %}
+<div class="card error-card">
+    <h2>Oops! Something went wrong</h2>
+    <p class="error-message">{{ error }}</p>
+
+    <div class="error-help">
+        <h4>Common Issues:</h4>
+        <ul>
+            <li>Make sure you have <code>credentials.json</code> in the project root</li>
+            <li>Check that your Google Cloud project has the Gmail API enabled</li>
+            <li>Ensure you've added your email as a test user in Google Cloud Console</li>
+        </ul>
+    </div>
+
+    <div class="actions">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <a href="https://github.com/mathfour/gmail-filter-app#setup" target="_blank" class="btn btn-secondary">Setup Guide</a>
+    </div>
+</div>
+{% endblock %}
