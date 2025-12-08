@@ -447,6 +447,12 @@ def remove_excluded_sender(sender):
         return jsonify({'success': False, 'error': str(e)})
 
 
+@app.route('/privacy')
+def privacy():
+    """Privacy policy page."""
+    return render_template('privacy.html')
+
+
 @app.route('/logout')
 def logout():
     """Clear session and return to home."""

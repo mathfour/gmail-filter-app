@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy - Bon's Gmail Analyzer App{% endblock %}
+
+{% block content %}
+<div class="privacy-policy">
+    <h1>Privacy Policy for Bon's Gmail Analyzer App</h1>
+    <p class="updated">Last Updated: December 8, 2024</p>
+
+    <section>
+        <h2>Overview</h2>
+        <p>Bon's Gmail Analyzer App ("the App") is designed to help you analyze your Gmail messages to identify emails you might want to delete. This privacy policy explains how we handle your data.</p>
+    </section>
+
+    <section>
+        <h2>Information We Access</h2>
+
+        <h3>Gmail Data</h3>
+        <p>The App accesses your Gmail account to:</p>
+        <ul>
+            <li>Read email metadata (sender, subject, date, size)</li>
+            <li>Read email content for analysis purposes</li>
+            <li>Modify email labels (when you choose to mark emails)</li>
+        </ul>
+
+        <h3>Data We Store</h3>
+        <ul>
+            <li><strong>Session Data:</strong> Your authentication token is stored temporarily during your session</li>
+            <li><strong>User Preferences:</strong> Your excluded senders list is stored locally on the server</li>
+            <li><strong>No Email Content:</strong> We do not permanently store any email content, messages, or personal information from your Gmail account</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>How We Use Your Data</h2>
+        <p>Your Gmail data is used exclusively to:</p>
+        <ol>
+            <li>Fetch and display email statistics</li>
+            <li>Identify patterns in your inbox (old emails, large emails, newsletters)</li>
+            <li>Help you find emails you may want to delete</li>
+            <li>Remember senders you've chosen to exclude from analysis</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>Data Processing</h2>
+        <ul>
+            <li>All email analysis happens in real-time during your session</li>
+            <li>Email data is processed on our server but not permanently stored</li>
+            <li>Your authentication token is stored per-session and isolated per user</li>
+            <li>When you close your session, the analysis data is discarded</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Data Sharing</h2>
+        <p>We do not:</p>
+        <ul>
+            <li>Share your Gmail data with any third parties</li>
+            <li>Sell your personal information</li>
+            <li>Use your data for advertising purposes</li>
+            <li>Store your email content beyond your active session</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Data Security</h2>
+        <ul>
+            <li>All connections use HTTPS encryption</li>
+            <li>OAuth 2.0 authentication through Google</li>
+            <li>Session tokens are securely managed</li>
+            <li>User sessions are isolated from each other</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Your Rights</h2>
+        <p>You can:</p>
+        <ul>
+            <li>Revoke the App's access to your Gmail at any time via <a href="https://myaccount.google.com/permissions" target="_blank">Google Account Permissions</a></li>
+            <li>Delete your excluded senders preferences by clearing your session</li>
+            <li>Request deletion of any stored data by contacting us</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Google API Services User Data Policy</h2>
+        <p>This App's use and transfer of information received from Google APIs adheres to <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+        <p>Specifically:</p>
+        <ul>
+            <li>We only request the minimum Gmail permissions necessary for the App to function</li>
+            <li>We do not use Gmail data for serving advertisements</li>
+            <li>We do not allow humans to read your Gmail data unless required for security purposes or with your explicit permission</li>
+            <li>We do not transfer Gmail data to third parties</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Data Retention</h2>
+        <ul>
+            <li><strong>Authentication Tokens:</strong> Stored only during your active session</li>
+            <li><strong>Email Analysis Data:</strong> Deleted when your session ends</li>
+            <li><strong>Excluded Senders List:</strong> Stored until you clear it or revoke access</li>
+            <li><strong>Server Logs:</strong> May be retained for debugging and security purposes for up to 30 days</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Third-Party Services</h2>
+        <p>The App uses:</p>
+        <ul>
+            <li><strong>Google Gmail API:</strong> For accessing your Gmail data (governed by Google's privacy policy)</li>
+            <li><strong>Heroku:</strong> For hosting (governed by Heroku's privacy policy)</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Children's Privacy</h2>
+        <p>This App is not intended for users under 13 years of age. We do not knowingly collect information from children.</p>
+    </section>
+
+    <section>
+        <h2>Changes to This Policy</h2>
+        <p>We may update this privacy policy from time to time. Changes will be posted on this page with an updated "Last Updated" date.</p>
+    </section>
+
+    <section>
+        <h2>Contact</h2>
+        <p>For questions about this privacy policy or data practices, please contact:</p>
+        <ul>
+            <li>GitHub Issues: <a href="https://github.com/mathfour/gmail-filter-app/issues" target="_blank">https://github.com/mathfour/gmail-filter-app/issues</a></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Compliance</h2>
+        <p>This App complies with:</p>
+        <ul>
+            <li>Google API Services User Data Policy</li>
+            <li>OAuth 2.0 security best practices</li>
+            <li>HTTPS encryption standards</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Your Consent</h2>
+        <p>By using the App, you consent to this privacy policy.</p>
+    </section>
+
+    <div style="margin-top: 2rem; text-align: center;">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+    </div>
+</div>
+
+<style>
+.privacy-policy {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.privacy-policy h1 {
+    color: #ff1493;
+    margin-bottom: 0.5rem;
+}
+
+.privacy-policy .updated {
+    color: #666;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+.privacy-policy section {
+    margin-bottom: 2rem;
+}
+
+.privacy-policy h2 {
+    color: #ff69b4;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #ffc1e3;
+    padding-bottom: 0.5rem;
+}
+
+.privacy-policy h3 {
+    color: #ff69b4;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.privacy-policy ul, .privacy-policy ol {
+    margin-left: 1.5rem;
+    line-height: 1.8;
+}
+
+.privacy-policy a {
+    color: #ff1493;
+    text-decoration: none;
+}
+
+.privacy-policy a:hover {
+    text-decoration: underline;
+}
+
+.privacy-policy p {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+</style>
+{% endblock %}
